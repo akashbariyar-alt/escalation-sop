@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Escalation Helper</title>
+  <style>
+    :root {
+      --navy: #111827;
+      --purple: #5b3cc4;
+      --purple-light: #f3efff;
+      --border: #e5e7eb;
+      --text: #172033;
+      --muted: #667085;
+      --green: #087443;
+      --red: #b42318;
+      --orange: #b54708;
+      --blue: #175cd3;
+      --bg: #f7f8fb;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 22px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .header-link {
+      color: white;
+      border: 1px solid #94a3b8;
+      border-radius: 9px;
+      padding: 10px 14px;
+      text-decoration: none;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .header-link:hover { background: rgba(255,255,255,.08); }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 20px 60px;
+    }
+
+    .intro {
+      margin-bottom: 26px;
+    }
+
+    .intro h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -.025em;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(16,24,40,.04);
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 9px 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 650;
+      border: 1px solid var(--purple);
+      color: var(--purple);
+      background: white;
+    }
+
+    .button.primary {
+      background: var(--purple);
+      color: white;
+    }
+
+    .button:hover { opacity: .88; }
+
+    .no-link {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 9px 0;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .section h2 {
+      margin: 0 0 18px;
+      font-size: 21px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .step p, .step li {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 15px 17px;
+      color: #166534;
+      font-size: 14px;
+    }
+
+    .not-escalation {
+      background: #fffafa;
+      border-color: #f3d1d1;
+    }
+
+    .not-escalation h2 { color: var(--red); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .mini-list li {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 30px;
+      color: #98a2b3;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .grid, .steps, .two-col { grid-template-columns: 1fr; }
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .header-link { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🚨 Escalation Helper</h1>
+        <p>Reference guide for escalation scenarios and the escalation-raising process.</p>
+      </div>
+      <a class="header-link" href="#how-to-raise">How to raise an escalation ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Which escalation scenario are you handling?</h2>
+      <p>Use the relevant SOP or reference tool below. This page does not replace the SOPs.</p>
+    </section>
+
+    <section class="grid">
+
+      <article class="card">
+        <h3>❎ Venue Closure</h3>
+        <p>Refer to the Venue Closure SOP before proceeding.</p>
+        <div class="actions">
+          <a class="button primary" href="https://docs.google.com/document/d/1CJIaBas40HBOCg0k7xl_e5Z0NmrD8oi-ZNawj7qowB8/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open SOP ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>🎫 Invalid Ticket</h3>
+        <p>Refer to the Invalid Ticket SOP before proceeding.</p>
+        <div class="actions">
+          <a class="button primary" href="https://docs.google.com/document/d/1btK0c-f99NHImizzcmKcZyh-BjO8lUlC15VOoE_fIbo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open SOP ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>📍 Meeting Point Issue</h3>
+        <p>Refer to the Meeting Point SOP before proceeding.</p>
+        <div class="actions">
+          <a class="button primary" href="https://docs.google.com/document/d/1lHYvWWaLomLXnRadgLaYVaAjSZXG356RBnkZ10HnUc0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open SOP ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>⭐ Tour Quality / Inclusion</h3>
+        <p>Refer to the Inclusions SOP before proceeding.</p>
+        <div class="actions">
+          <a class="button primary" href="https://docs.google.com/document/d/1mp3nNx2U2kotF5ichtqqu0uYQT0LOJa43tBmE9RHOmM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open SOP ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>📭 SP No Response</h3>
+        <p>Follow the escalation guidance for SP non-response.</p>
+        <div class="actions">
+          <span class="no-link">No SOP link provided</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>🧩 Not Covered by SOP/DSS</h3>
+        <p>Use the provided reference tool for cases outside the available SOPs and DSS.</p>
+        <div class="actions">
+          <a class="button primary" href="https://headout.tryretool.com/embedded/public/6fdce97e-c4d8-40fc-9a53-77a7341b6ab0" target="_blank" rel="noopener noreferrer">Open Tool ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>🚫 Something Else</h3>
+        <p>Use this when your case does not fit the listed escalation scenarios.</p>
+        <div class="actions">
+          <span class="no-link">No SOP/reference link provided</span>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="section" id="how-to-raise">
+      <h2>📣 How do we raise an escalation ticket?</h2>
+
+      <div class="steps">
+        <div class="step">
+          <h3>1. Tag @esc-team</h3>
+          <p>Tag <strong>@esc-team</strong> in:</p>
+          <ul>
+            <li><strong>#team-customerops-open</strong></li>
+            <li><strong>#co-escalations</strong></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3>2. Fill in the prompted details</h3>
+          <p>After tagging the bot, you’ll be prompted to fill in:</p>
+          <ul>
+            <li><strong>Sub-issue</strong></li>
+            <li><strong>Priority</strong></li>
+            <li>If sub-issue is <strong>venue-closure</strong>, the <strong>closure date</strong></li>
+          </ul>
+        </div>
+
+        <div class="step">
+          <h3>3. What happens after the escalation is raised?</h3>
+          <ul>
+            <li>A Zendesk ticket is created instantly.</li>
+            <li>The ticket link is posted back into your Slack thread.</li>
+            <li>Booking details are automatically pulled from the data warehouse and filled in.</li>
+            <li>Replies added in the thread sync to the ticket, and agent responses come back into Slack.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Why this change?</strong><br />
+        The new flow helps improve ticket quality, routing accuracy, and reduce duplicate escalations.
+      </div>
+
+      <div class="notice">
+        <strong>For venue-closure escalations:</strong><br />
+        Once a closure date is submitted, the bot automatically pulls potentially affected BIDs. Those BIDs are stored against the closure event. If someone later tries to raise another escalation for a BID already linked to that closure, the bot instantly notifies them that the issue has already been raised.
+      </div>
+    </section>
+
+    <section class="section not-escalation">
+      <h2>🚫 What is NOT an Escalation?</h2>
+      <div class="two-col">
+        <ul class="mini-list">
+          <li><strong>Audio Guide issues</strong> → Raise on #tf-bugalert (HO app)</li>
+          <li><strong>Fraudulent Bookings</strong> → Raise via fraud SOP or Slack channel</li>
+          <li><strong>Out-of-policy cancellation/modification</strong> → Use DSS + lead support</li>
+          <li><strong>Extra compensation after refund</strong> → Not allowed beyond booking value</li>
+          <li><strong>Booking mods (guest info)</strong> → CE/RO to handle</li>
+        </ul>
+
+        <ul class="mini-list">
+          <li><strong>Catalog/Content Errors</strong> → Raise to Catalog; escalate if bulk bookings affected</li>
+          <li><strong>Price difference complaints</strong> → No BPG; explain fare breakdown</li>
+          <li><strong>Clear HO errors</strong> → Resolve via refund/HOC; escalate only if many bookings</li>
+          <li><strong>Wrong date/pax/double bookings</strong> → Use clarity recording; compensate as per DSS</li>
+          <li><strong>Venue closure with high value</strong> → Refund regardless of booking amount</li>
+          <li><strong>Already resolved by Esc team</strong> → Stick to past resolution unless mishandled</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Escalation Helper · Reference page only · Always refer to the linked SOP/reference source for the applicable process.
+  </footer>
+</body>
+</html>
